@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+  <h1>Welcome to the Corpus Project</h1>
+  <div class="bubbles">
+    <div class="bubble">
+      <h3>About the Product</h3>
+      <p>This is a multilingual isiZulu, isiXhosa, and English corpus project with search and learning features.</p>
+    </div>
+    <div class="bubble">
+      <h3>Help</h3>
+      <p>Get guidance on how to use the platform effectively.</p>
+    </div>
+    <div class="bubble">
+      <h3>Premium</h3>
+      {% if session.get('usage', 0) >= 10 %}
+        <p>Access premium features unlocked! 🎉</p>
+      {% else %}
+        <p>You must use the site 10 times to unlock Premium.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
